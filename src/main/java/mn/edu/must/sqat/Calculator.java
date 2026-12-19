@@ -13,13 +13,17 @@ public final class Calculator {
         return a - b;
     }
 
-    /** Хоёр тооны үржвэр. */
+    /**
+     * Хоёр тооны үржвэрийг буцаана.
+     * Үржвэр int мужаас хэтэрвэл Java-ийн дүрмээр доод 32 битийг буцаана.
+     */
     public int multiply(int a, int b) {
         return a * b;
     }
 
     /**
      * Бүхэл хуваалтын үр дүнг тэг рүү чиглүүлэн тасална.
+     * Java-ийн int дүрмээр {@code Integer.MIN_VALUE / -1} нь {@code Integer.MIN_VALUE} буцаана.
      *
      * @throws IllegalArgumentException хуваарь тэг үед
      */
