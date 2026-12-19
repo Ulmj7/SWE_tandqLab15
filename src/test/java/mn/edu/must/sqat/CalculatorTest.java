@@ -53,6 +53,12 @@ class CalculatorTest {
     }
 
     @Test
+    @DisplayName("multiply: хоёр сөрөг тоо эерэг үр дүнтэй")
+    void multiplyTwoNegativesReturnsPositive() {
+        assertEquals(21, calc.multiply(-3, -7));
+    }
+
+    @Test
     @DisplayName("divide: хуваагдах тохиолдол")
     void divideExact() {
         assertEquals(5, calc.divide(10, 2));
@@ -65,6 +71,24 @@ class CalculatorTest {
     }
 
     @Test
+    @DisplayName("divide: -1 хуваарь нь тэмдгийг солино")
+    void divideByNegativeOneReversesSign() {
+        assertEquals(-7, calc.divide(7, -1));
+    }
+
+    @Test
+    @DisplayName("divide: 1 хуваарь нь хүртвэрийг хэвээр буцаана")
+    void divideByOneReturnsDividend() {
+        assertEquals(7, calc.divide(7, 1));
+    }
+
+    @Test
+    @DisplayName("divide: int мужийн хэтрэлт Java-ийн дүрмийг дагана")
+    void divideMinimumIntegerByNegativeOneReturnsMinimumInteger() {
+        assertEquals(Integer.MIN_VALUE, calc.divide(Integer.MIN_VALUE, -1));
+    }
+
+    @Test
     @DisplayName("divide: тэгээр хуваахад exception шидэх")
     void divideByZeroThrows() {
         assertThrows(IllegalArgumentException.class, () -> calc.divide(7, 0));
@@ -74,6 +98,18 @@ class CalculatorTest {
     @DisplayName("percentOf: бутархай хувийг хадгалах")
     void percentOfReturnsFractionalPercentage() {
         assertEquals(12.5, calc.percentOf(1, 8));
+    }
+
+    @Test
+    @DisplayName("percentOf: хүртвэр тэг үед тэг буцаах")
+    void percentOfReturnsZeroForZeroNumerator() {
+        assertEquals(0.0, calc.percentOf(0, 8));
+    }
+
+    @Test
+    @DisplayName("percentOf: сөрөг хувийг хадгалах")
+    void percentOfReturnsNegativePercentage() {
+        assertEquals(-12.5, calc.percentOf(-1, 8));
     }
 
     @Test
