@@ -30,6 +30,11 @@ public final class Calculator {
         return a / b;
     }
 
+    /**
+     * a нь b-ийн хэдэн хувь болохыг бутархай утгаар буцаана.
+     * Лабораторийн шаардлагаар энэ үйлдэлд хуваарь тэг үед 0.0 буцаана.
+     * {@link #divide(int, int)} нь тэг хуваарьт IllegalArgumentException шиддэг.
+     */
     public double percentOf(int a, int b) {
         if (b == 0) {
             return 0;

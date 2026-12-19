@@ -77,6 +77,18 @@ class CalculatorTest {
     }
 
     @Test
+    @DisplayName("percentOf: хүртвэр тэг үед тэг буцаах")
+    void percentOfReturnsZeroForZeroNumerator() {
+        assertEquals(0.0, calc.percentOf(0, 8));
+    }
+
+    @Test
+    @DisplayName("percentOf: сөрөг хувийг хадгалах")
+    void percentOfReturnsNegativePercentage() {
+        assertEquals(-12.5, calc.percentOf(-1, 8));
+    }
+
+    @Test
     @DisplayName("percentOf: хуваарь тэг үед тэг буцаах")
     void percentOfReturnsZeroForZeroDenominator() {
         assertEquals(0.0, calc.percentOf(7, 0));
